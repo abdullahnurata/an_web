@@ -1,0 +1,17 @@
+/* generated: desktop/mobile switches for rich-text properties (see components/wix) */
+.rt .v, .rt.v {
+  --x-fs2: var(--d-fs2);
+  --x-lh4: var(--d-lh4);
+  --x-ls0: var(--d-ls0);
+  --x-c5: var(--d-c5);
+  --x-ta3: var(--d-ta3);
+}
+@media (max-width: 767px) {
+  .rt .v, .rt.v {
+    --x-fs2: var(--m-fs2);
+    --x-lh4: var(--m-lh4);
+    --x-ls0: var(--m-ls0);
+    --x-c5: var(--m-c5);
+    --x-ta3: var(--m-ta3);
+  }
+}

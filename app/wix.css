@@ -1,0 +1,330 @@
+/* ================================================================== */
+/*  Homepage hero, rendered from the original Wix layout               */
+/*  (components/wix/WixLayout.tsx + data/layouts/home.json)            */
+/* ================================================================== */
+
+/*
+ * Wix renders a fixed 980px desktop stage (scaled down on narrow tablet widths) and a
+ * separate 320px mobile stage scaled to the device width. --z is computed by the inline
+ * script in the root layout; only this block is scaled.
+ */
+.wix-zoom {
+  position: relative;
+  zoom: var(--z, 1);
+  /* elements may extend past the 980px stage (as on Wix); never create horizontal scroll */
+  overflow-x: clip;
+  /* the original page defaults the rich text inherits from */
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  line-height: normal;
+  color: #000;
+}
+@media (min-width: 768px) {
+  .wix-zoom {
+    min-width: 980px;
+  }
+  .wix-zoom .m-only {
+    display: none !important;
+  }
+}
+@media (max-width: 767px) {
+  .wix-zoom {
+    width: 320px;
+  }
+  .wix-zoom .d-only {
+    display: none !important;
+  }
+}
+
+.wsec {
+  position: relative;
+  width: 100%;
+  height: var(--sdh);
+}
+.wsec > .wsec-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--sbg, transparent);
+}
+.wsec > .wsec-bg > .wsec-bgimg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: var(--sbih, 100%);
+}
+.wsec > .stage {
+  position: relative;
+  width: 980px;
+  height: 100%;
+  margin: 0 auto;
+}
+.w {
+  position: absolute;
+  left: var(--dx);
+  top: var(--dy);
+  width: var(--dw);
+  height: var(--dh);
+}
+@media (max-width: 767px) {
+  .wsec {
+    height: var(--smh);
+  }
+  .wsec > .wsec-bg {
+    background-color: var(--smbg, var(--sbg, transparent));
+  }
+  .wsec > .wsec-bg > .wsec-bgimg {
+    height: var(--smbih, 100%);
+  }
+  .wsec > .stage {
+    width: 320px;
+  }
+  .w {
+    left: var(--mx);
+    top: var(--my);
+    width: var(--mw);
+    height: var(--mh);
+  }
+}
+
+/* rich text (original Wix markup with inlined computed styles) */
+.rt {
+  overflow-wrap: break-word;
+}
+.rt a {
+  cursor: pointer;
+}
+.rt ul,
+.rt ol {
+  margin: 0;
+}
+
+/* layered boxes (backgrounds, borders) */
+.lay {
+  position: absolute;
+  pointer-events: none;
+  left: var(--dx);
+  top: var(--dy);
+  width: var(--dw);
+  height: var(--dh);
+  box-sizing: border-box;
+}
+@media (max-width: 767px) {
+  .lay {
+    left: var(--mx);
+    top: var(--my);
+    width: var(--mw);
+    height: var(--mh);
+  }
+}
+
+/* images */
+.wimg {
+  overflow: hidden;
+}
+.wimg > a,
+.wimg > span {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.wimg img {
+  position: absolute;
+  left: var(--il, 0);
+  top: var(--it, 0);
+  width: var(--iw, 100%);
+  height: var(--ih, 100%);
+  max-width: none;
+  object-fit: cover;
+}
+@media (max-width: 767px) {
+  .wimg img {
+    left: var(--mil, var(--il, 0));
+    top: var(--mit, var(--it, 0));
+    width: var(--miw, var(--iw, 100%));
+    height: var(--mih, var(--ih, 100%));
+  }
+}
+
+/* buttons */
+.wbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease;
+  background-color: var(--bbg, transparent);
+  color: var(--bc);
+  border-radius: var(--brad, 0);
+  box-shadow: var(--bsh, none);
+  border: var(--bb, 0 solid transparent);
+}
+.wbtn:hover {
+  background-color: var(--hbg, var(--bbg, transparent));
+  color: var(--hc, var(--bc));
+  border: var(--hb, var(--bb, 0 solid transparent));
+}
+.wbtn > .wbtn-label {
+  white-space: nowrap;
+  font-size: var(--fs);
+  letter-spacing: var(--ls);
+  line-height: var(--lh, normal);
+  transition: color 0.4s ease;
+}
+@media (max-width: 767px) {
+  .wbtn > .wbtn-label {
+    font-size: var(--mfs, var(--fs));
+    letter-spacing: var(--mls, var(--ls));
+  }
+}
+
+/* hero page buttons in black (Hizmetler, Yazılar, Hakkımda, İletişim);
+   LinkedIn and Instagram (external links) keep their own brand colours */
+.wix-zoom .wbtn:not([target="_blank"]) {
+  --bbg: #000 !important;
+  --bc: #fff !important;
+  --hbg: #333 !important;
+  --hc: #fff !important;
+}
+
+/* lifted shadow skin of the homepage buttons (Wix "ButtonLiftedShadow") */
+.lifted::before,
+.lifted::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 165px;
+  height: 26px;
+  pointer-events: none;
+  background: radial-gradient(50% 32% at 50% 0%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 40%, rgba(0, 0, 0, 0) 100%);
+}
+.lifted::before {
+  left: -20px;
+}
+.lifted::after {
+  left: -73px;
+}
+@media (max-width: 767px) {
+  .lifted::after {
+    left: -96px;
+  }
+}
+
+/* entrance animations (Wix "Float In" / "Fade In") */
+@keyframes wix-float-in {
+  from {
+    opacity: 0;
+    transform: translate(0, 60px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+@keyframes wix-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.anim-float {
+  animation: wix-float-in var(--ad, 800ms) cubic-bezier(0.445, 0.05, 0.55, 0.95) var(--adl, 0ms) backwards;
+}
+.anim-fade {
+  animation: wix-fade-in var(--ad, 800ms) cubic-bezier(0.445, 0.05, 0.55, 0.95) var(--adl, 0ms) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-fade {
+    animation: none !important;
+  }
+}
+
+/* search box of the hero ("Arama yapmak için yazınız..."): white field, black button */
+.searchbox--home {
+  height: 100%;
+  font-family: var(--ff-avenir);
+  font-weight: 300;
+}
+.searchbox--home .sb-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  background: #fff;
+}
+.searchbox--home input {
+  position: absolute;
+  left: 9px;
+  right: 53px;
+  top: -5px;
+  bottom: -4px;
+  padding: 0;
+  text-align: center;
+  font-family: var(--ff-avenir);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22.4px;
+  color: #000;
+}
+.searchbox--home input::placeholder {
+  color: rgba(0, 0, 0, 0.45);
+  font-weight: 300;
+  opacity: 1;
+}
+.sb-submit {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 44.4px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sb-submit svg {
+  width: 15px;
+  height: 15px;
+}
+.searchbox--home .sb-dropdown {
+  min-width: 305px;
+  top: calc(100% + 6px);
+}
+@media (max-width: 767px) {
+  .searchbox--home input {
+    left: 5px;
+    right: 40px;
+    top: -2px;
+    bottom: -2px;
+    font-size: 9px;
+    line-height: 12px;
+  }
+  .sb-submit {
+    width: 36px;
+  }
+  /* keep the suggestions inside the 320px mobile stage (centred under the field) */
+  .searchbox--home .sb-dropdown {
+    min-width: 0;
+    width: 300px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+  .sb-submit svg {
+    width: 12px;
+    height: 12px;
+  }
+}
