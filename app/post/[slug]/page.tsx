@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/post/[slug]">): P
   const image = post.ogImage ?? post.cover;
   return {
     title: { absolute: post.seoTitle || post.title },
+    // the original Wix posts use the share text as their meta description too
     description: post.ogDescription,
     alternates: { canonical },
     openGraph: {
